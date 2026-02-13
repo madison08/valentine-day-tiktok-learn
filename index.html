@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Chouchou 13 ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #ff6b9d;
+            --soft-pink: #ffb3c6;
+            --deep-red: #c9184a;
+            --gold: #ffd700;
+            --soft-gold: #fff4cc;
+            --white: #ffffff;
+            --light-pink: #ffe0ec;
+            --shadow: rgba(201, 24, 74, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e8 50%, #fff5e6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHeart 15s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, var(--gold), transparent);
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-red);
+            font-weight: 500;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-pink);
+            text-shadow: 0 0 10px var(--primary-pink);
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-red));
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px var(--shadow);
+        }
+
+        .music-toggle.playing {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px var(--shadow); }
+            50% { box-shadow: 0 4px 40px var(--primary-pink); }
+        }
+
+        section {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--deep-red);
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+            text-shadow: 2px 2px 10px var(--shadow);
+        }
+
+        .hero-name {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            color: var(--primary-pink);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 0.5s forwards;
+            font-weight: 600;
+            text-shadow: 1px 1px 5px var(--shadow);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            color: var(--deep-red);
+            max-width: 600px;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 1s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--deep-red);
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-pink), var(--gold));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .love-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            opacity: 0;
+            transform: translateY(50px);
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, #ffffff 0%, var(--light-pink) 100%);
+        }
+
+        .love-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .love-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px var(--shadow);
+            border-color: var(--soft-pink);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .card-text {
+            font-size: 1.1rem;
+            color: var(--deep-red);
+            line-height: 1.6;
+        }
+
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 50px var(--gold);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .lightbox-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .surprise-section {
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .surprise-btn {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            padding: 1.5rem 3rem;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-red));
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 40px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 10px 40px var(--shadow); }
+            50% { box-shadow: 0 10px 60px var(--primary-pink), 0 0 30px var(--gold); }
+        }
+
+        .surprise-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px var(--shadow);
+        }
+
+        .heart-explosion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1500;
+        }
+
+        .explosion-heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: explodeHeart 2s ease-out forwards;
+        }
+
+        @keyframes explodeHeart {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        .proposal-message {
+            display: none;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .proposal-message.visible {
+            display: block;
+        }
+
+        .proposal-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: var(--deep-red);
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 10px var(--shadow);
+        }
+
+        .proposal-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .proposal-btn {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .proposal-btn.yes {
+            background: linear-gradient(135deg, var(--gold), #ffa500);
+            color: var(--deep-red);
+        }
+
+        .proposal-btn.of-course {
+            background: linear-gradient(135deg, var(--primary-pink), var(--deep-red));
+            color: white;
+        }
+
+        .proposal-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            animation: confettiFall 4s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .counter-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.1), rgba(255, 212, 0, 0.1));
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .counter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--deep-red);
+            margin-bottom: 1.5rem;
+        }
+
+        .counter-days {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--primary-pink);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 10px var(--shadow);
+        }
+
+        .counter-label {
+            font-size: 1.2rem;
+            color: var(--deep-red);
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--light-pink), var(--soft-gold));
+            margin: 3rem auto;
+            border-radius: 30px;
+            max-width: 800px;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        .final-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--deep-red);
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--deep-red), var(--primary-pink));
+            color: white;
+        }
+
+        .footer-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+                bottom: 1rem;
+                right: 1rem;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+
+            .proposal-buttons {
+                flex-direction: column;
+            }
+
+            .proposal-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts"></div>
+    <div class="particles" id="particles"></div>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#why-i-love-you">Why I Love You</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#surprise">Surprise</a>
+        </div>
+    </nav>
+
+    <button class="music-toggle" id="musicToggle">🎵</button>
+
+    <section class="hero" id="hero">
+        <h1 class="hero-title">Happy Valentine's Day, My Love ❤️</h1>
+        <h2 class="hero-name">Chouchou 13</h2>
+        <p class="hero-subtitle">
+            Every moment with you is a treasure, every day a gift. 
+            You make my world brighter and my heart fuller. 
+            Today and always, I choose you.
+        </p>
+    </section>
+
+    <section id="why-i-love-you">
+        <h2 class="section-title">Why I Love You</h2>
+        <div class="cards-container">
+            <div class="love-card">
+                <span class="card-icon">✨</span>
+                <p class="card-text">Your smile lights up my entire world and makes everything better, even on the darkest days.</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">💖</span>
+                <p class="card-text">The way you care for everyone around you shows just how beautiful your heart truly is.</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">🌟</span>
+                <p class="card-text">Your kindness and compassion inspire me to be a better person every single day.</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">💕</span>
+                <p class="card-text">Being with you feels like home – safe, warm, and full of endless love.</p>
+            </div>
+            <div class="love-card">
+                <span class="card-icon">🌹</span>
+                <p class="card-text">You're my best friend, my soulmate, and the love of my life, all rolled into one perfect person.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">Our Beautiful Moments</h2>
+        <div class="gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600" alt="Love moment 1">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600">
+                    <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600" alt="Love moment 2">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600" alt="Love moment 3">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1546412414-e1885259563a?w=600">
+                    <img src="https://images.unsplash.com/photo-1546412414-e1885259563a?w=600" alt="Love moment 4">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=600">
+                    <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=600" alt="Love moment 5">
+                </div>
+                <div class="gallery-item" data-src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600">
+                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600" alt="Love moment 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="surprise" class="surprise-section">
+        <h2 class="section-title">A Special Surprise</h2>
+        <button class="surprise-btn" id="surpriseBtn">Click here if you love me 💖</button>
+        
+        <div class="proposal-message" id="proposalMessage">
+            <p class="proposal-text">Will you be my Valentine forever?</p>
+            <div class="proposal-buttons">
+                <button class="proposal-btn yes" onclick="celebrate()">YES 💍</button>
+                <button class="proposal-btn of-course" onclick="celebrate()">YES, OF COURSE 😍</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="counter">
+        <h2 class="section-title">Our Love Story</h2>
+        <div class="counter-section">
+            <h3 class="counter-title">Days We've Been Together</h3>
+            <div class="counter-days" id="daysCounter">0</div>
+            <p class="counter-label">and counting forever 💕</p>
+        </div>
+    </section>
+
+    <section id="final">
+        <div class="final-message">
+            <p class="final-text">
+                You are my today and all of my tomorrows. 
+                I love you more than words could ever express.
+                Happy Valentine's Day, my beautiful Chouchou 13! 💖
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-text">Made with all my love, forever yours 💕</p>
+    </footer>
+
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img src="" alt="Gallery image" id="lightboxImg">
+    </div>
+
+    <div class="heart-explosion" id="heartExplosion"></div>
+    <div class="celebration" id="celebration"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const heartsContainer = document.getElementById('hearts');
+        const particlesContainer = document.getElementById('particles');
+        const musicToggle = document.getElementById('musicToggle');
+        const bgMusic = document.getElementById('bgMusic');
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const proposalMessage = document.getElementById('proposalMessage');
+        const heartExplosion = document.getElementById('heartExplosion');
+        const celebration = document.getElementById('celebration');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        const heartEmojis = ['❤️', '💕', '💖', '💗', '💓', '💘', '💝', '💞'];
+
+        function createFloatingHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicToggle.textContent = '🔊';
+                musicToggle.classList.add('playing');
+            } else {
+                bgMusic.pause();
+                musicToggle.textContent = '🎵';
+                musicToggle.classList.remove('playing');
+            }
+        });
+
+        surpriseBtn.addEventListener('click', () => {
+            surpriseBtn.style.display = 'none';
+            createHeartExplosion();
+            setTimeout(() => {
+                proposalMessage.classList.add('visible');
+            }, 1000);
+        });
+
+        function createHeartExplosion() {
+            const colors = ['#ff6b9d', '#c9184a', '#ffd700', '#ff69b4'];
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'explosion-heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.setProperty('--tx', (Math.random() - 0.5) * 500 + 'px');
+                heart.style.setProperty('--ty', (Math.random() - 0.5) * 500 + 'px');
+                heartExplosion.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        function celebrate() {
+            const colors = ['#ff6b9d', '#c9184a', '#ffd700', '#ff69b4', '#fff', '#ffb3c6'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    
+                    if (Math.random() > 0.5) {
+                        confetti.style.borderRadius = '0';
+                        confetti.style.width = '8px';
+                        confetti.style.height = '15px';
+                    }
+                    
+                    celebration.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createHeartExplosion();
+                }, i * 200);
+            }
+        }
+
+        function calculateDays() {
+            const startDate = new Date('2024-01-01');
+            const today = new Date();
+            const diffTime = Math.abs(today - startDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            document.getElementById('daysCounter').textContent = diffDays;
+        }
+
+        const loveCards = document.querySelectorAll('.love-card');
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        loveCards.forEach(card => cardObserver.observe(card));
+
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const src = item.getAttribute('data-src');
+                lightboxImg.src = src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                lightbox.classList.remove('active');
+            }
+        });
+
+        createFloatingHearts();
+        createParticles();
+        calculateDays();
+    </script>
+</body>
+</html>
